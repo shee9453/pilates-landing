@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>밸런스 필라테스 스튜디오</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="OO동 1:1 기구 필라테스 전문 밸런스 필라테스 스튜디오. 체형교정, 재활, 산전·산후 관리까지 맞춤 케어를 제공합니다."
+  />
+
+  <style>
+    :root {
+      --primary: #6c8bff;
+      --primary-soft: #f3f5ff;
+      --accent: #f7b5a8;
+      --bg: #ffffff;
+      --text: #222222;
+      --muted: #777777;
+      --border: #e5e5e5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans KR",
+        sans-serif;
+      background-color: #fafafa;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* 공통 레이아웃 */
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    p.section-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    /* 헤더 / 내비게이션 */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe7df 0, #f7b5a8 40%, #f3f5ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #4b5563;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-cta:hover {
+      filter: brightness(0.96);
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* 모바일 메뉴 */
+    .nav-links-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+      padding-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links-mobile a {
+      color: #4b5563;
+    }
+
+    .nav-links-mobile a:hover {
+      color: var(--primary);
+    }
+
+    /* 히어로 섹션 */
+
+    .hero {
+      padding: 80px 0 90px;
+      background: radial-gradient(circle at top left, #fef3f2 0, #f3f5ff 45%, #ffffff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span.highlight {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      color: #4b5563;
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 16px 35px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-outline {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .btn-outline:hover {
+      background: #f9fafb;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: #0f172a;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* NEW: 히어로 이미지 */
+    .hero-img {
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .hero-card-chip {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-item {
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .hero-card-item-title {
+      font-size: 0.7rem;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+
+    .hero-card-item-value {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .hero-card-footer {
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 10px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .hero-card-badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* 소개 섹션 */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    .about-point-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .about-point-list li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .about-point-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--primary);
+    }
+
+    /* NEW: 소개 섹션 사진 */
+    .about-photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(148, 163, 184, 0.25);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .about-box {
+      background: #ffffff;
+      padding: 20px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 35px rgba(148, 163, 184, 0.15);
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .about-box strong {
+      color: #111827;
+    }
+
+    /* 프로그램 섹션 */
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .program-card {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(148, 163, 184, 0.12);
+      font-size: 0.9rem;
+    }
+
+    .program-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .program-card p {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .program-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #1d4ed8;
+    }
+
+    /* 강점 섹션 */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .why-card {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .why-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    /* 이용/가격 섹션 */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(148, 163, 184, 0.18);
+    }
+
+    .pricing-table thead {
+      background: linear-gradient(135deg, #e0e7ff, #fef3f2);
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    .pricing-table th {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .pricing-table td {
+      font-size: 0.87rem;
+      color: #4b5563;
+    }
+
+    .pricing-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+
+    .pricing-box {
+      background: #ffffff;
+      padding: 18px 16px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed #d1d5db;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .pricing-box strong {
+      color: #111827;
+    }
+
+    /* 강사 섹션 */
+
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trainer-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 16px 14px;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .trainer-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fee2e2, #fecaca, #eff6ff);
+      margin-bottom: 8px;
+    }
+
+    .trainer-name {
+      font-weight: 600;
+      margin-bottom: 3px;
+      font-size: 0.95rem;
+    }
+
+    .trainer-title {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .trainer-card ul {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .trainer-card li {
+      margin-bottom: 3px;
+      color: #4b5563;
+    }
+
+    /* 위치 섹션 */
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+    }
+
+    .map-placeholder {
+      height: 260px;
+      border-radius: var(--radius-lg);
+      background: repeating-linear-gradient(
+        135deg,
+        #eef2ff,
+        #eef2ff 8px,
+        #e0e7ff 8px,
+        #e0e7ff 16px
+      );
+      border: 1px solid #c7d2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    .location-text dl {
+      font-size: 0.9rem;
+    }
+
+    .location-text dt {
+      font-weight: 600;
+      margin-top: 4px;
+      margin-bottom: 1px;
+    }
+
+    .location-text dd {
+      margin-left: 0;
+      margin-bottom: 4px;
+      color: #4b5563;
+    }
+
+    .location-highlight {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    /* 문의 섹션 */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 18px 16px;
+      box-shadow: 0 16px 40px rgba(148, 163, 184, 0.18);
+      font-size: 0.9rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .contact-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+    }
+
+    .contact-row a strong {
+      color: #111827;
+    }
+
+    .contact-row a:hover {
+      background: #f9fafb;
+    }
+
+    .contact-form {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-form label {
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+    }
+
+    .contact-form textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    /* 푸터 */
+
+    footer {
+      padding: 24px 0 30px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.8rem;
+      color: #6b7280;
+      background: #ffffff;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 반응형 */
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .pricing-grid,
+      .location-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .why-grid,
+      .trainer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .hero {
+        padding: 70px 0 70px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .hero-grid {
+        gap: 32px;
+      }
+
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .program-grid,
+      .why-grid,
+      .trainer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        border-radius: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.6rem;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-icon">P</div>
+          <span>밸런스 필라테스</span>
+        </div>
+        <div class="nav-links">
+          <a href="#about">스튜디오 소개</a>
+          <a href="#programs">프로그램</a>
+          <a href="#pricing">이용 안내</a>
+          <a href="#trainer">강사진</a>
+          <a href="#location">오시는 길</a>
+          <a href="#contact" class="nav-cta">상담 문의</a>
+        </div>
+        <div class="nav-toggle" id="navToggle">☰</div>
+      </nav>
+      <div class="nav-links-mobile" id="navMobile">
+        <a href="#about">스튜디오 소개</a>
+        <a href="#programs">프로그램</a>
+        <a href="#pricing">이용 안내</a>
+        <a href="#trainer">강사진</a>
+        <a href="#location">오시는 길</a>
+        <a href="#contact">상담 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 히어로 -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">OO동 1:1 기구 필라테스 전문</span>
+        <h1 class="hero-title">
+          몸과 호흡이<br />
+          <span class="highlight">가장 편안한 순간</span>을 만드는 곳
+        </h1>
+        <p class="hero-desc">
+          체형교정부터 재활, 컨디션 관리까지.<br />
+          작은 근육 하나까지 섬세하게 케어하는 맞춤형 필라테스 스튜디오입니다.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn-primary">카카오톡으로 상담하기</a>
+          <a href="#programs" class="btn-outline">프로그램 먼저 보기</a>
+        </div>
+        <p class="hero-note">
+          <strong>상담 시간</strong> 평일 10:00 - 21:00 · 토요일 10:00 - 16:00<br />
+          예약제로 운영되며, 수업 중에는 전화 응대가 어려울 수 있습니다.
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <!-- NEW: 히어로 이미지 (Pexels) -->
+        <div class="hero-img">
+          <img
+            src="https://images.pexels.com/photos/25596682/pexels-photo-25596682.jpeg?cs=srgb&dl=pexels-ahmetkurt-25596682.jpg&fm=jpg"
+            alt="필라테스 리포머 기구 위에서 운동 중인 여성"
+          />
+        </div>
+
+        <div class="hero-card-header">
+          <div>
+            <div class="hero-card-title">첫 방문 체형 분석 · 체험 수업</div>
+            <div style="font-size: 0.78rem; color:#6b7280;">1:1 맞춤 프로그램 설계</div>
+          </div>
+          <span class="hero-card-chip">사전 예약 필수</span>
+        </div>
+
+        <div class="hero-card-grid">
+          <div class="hero-card-item">
+            <div class="hero-card-item-title">진행 시간</div>
+            <div class="hero-card-item-value">약 60분</div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-item-title">구성</div>
+            <div class="hero-card-item-value">체형 체크 + 기구 체험</div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-item-title">체험 비용</div>
+            <div class="hero-card-item-value">문의 시 안내</div>
+          </div>
+          <div class="hero-card-item">
+            <div class="hero-card-item-title">예약 방법</div>
+            <div class="hero-card-item-value">카카오톡 / 전화</div>
+          </div>
+        </div>
+
+        <div class="hero-card-footer">
+          <span>수업 전 간단한 라이프 스타일 및 통증 설문을 진행합니다.</span>
+          <span class="hero-card-badge">초보자 · 운동이 처음이어도 OK</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 스튜디오 소개 -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2 class="section-title">바른 움직임을 만드는, 작은 프라이빗 스튜디오</h2>
+        <p class="section-subtitle">
+          인원만 채우는 수업이 아니라, 한 사람의 몸에 집중하는 필라테스를 지향합니다.
+        </p>
+        <p>
+          밸런스 필라테스는 <strong>소규모 예약제</strong>로 운영되는 기구 필라테스 스튜디오입니다.
+          각 수업은 회원님의 생활 습관과 통증 부위, 움직임 패턴을 고려해 설계됩니다.
+        </p>
+        <ul class="about-point-list">
+          <li>머리부터 발끝까지 정렬을 체크하는 체형 분석</li>
+          <li>1:1 / 2:1 / 소규모 그룹까지 다양한 수업 구성</li>
+          <li>전문 자격과 현장 경험을 갖춘 강사진</li>
+          <li>샤워 가능한 깔끔한 탈의실, 개별 소지품 보관</li>
+        </ul>
+      </div>
+
+      <div>
+        <!-- NEW: 스튜디오 내부 사진 (Pexels) -->
+        <div class="about-photo">
+          <img
+            src="https://images.pexels.com/photos/25599832/pexels-photo-25599832.jpeg?cs=srgb&dl=pexels-ahmetkurt-25599832.jpg&fm=jpg"
+            alt="밝은 화이트 톤의 필라테스 스튜디오 내부 풍경"
+          />
+        </div>
+
+        <div class="about-box">
+          <strong>이런 분들께 추천드려요</strong><br /><br />
+          · 오래 앉아 있는 직업으로 인해 어깨·허리 통증이 있으신 분<br />
+          · 출산 후 허리/골반 회복 및 체력을 키우고 싶은 분<br />
+          · 운동은 처음이라, 내 몸에 맞는 안전한 운동이 필요하신 분<br />
+          · 군살 관리와 체형 라인 개선을 동시에 원하시는 분<br /><br />
+          수업 전 간단한 상담을 통해 목표와 현재 상태를 파악한 뒤,
+          무리 없는 범위에서 천천히 몸을 열어가는 수업으로 진행됩니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 프로그램 -->
+  <section id="programs" style="background:#f9fafb;">
+    <div class="container">
+      <h2 class="section-title">프로그램 안내</h2>
+      <p class="section-subtitle">
+        모든 수업은 리포머, 캐딜락, 체어 등의 기구를 활용한 맞춤형 프로그램으로 진행됩니다.
+      </p>
+
+      <div class="program-grid">
+        <div class="program-card">
+          <h3>1:1 개인 레슨</h3>
+          <p>
+            체형, 통증, 운동 경험 등을 종합적으로 고려하여 설계되는 1:1 프라이빗 수업입니다.
+            재활 및 디테일한 체형교정에 적합합니다.
+          </p>
+          <span class="program-tag">추천 · 통증/재활 · 초보자</span>
+        </div>
+
+        <div class="program-card">
+          <h3>2:1 듀엣 레슨</h3>
+          <p>
+            비슷한 목표를 가진 두 분이 함께 진행하는 수업입니다. 개인 레슨보다 부담을 줄이면서도
+            동기부여를 높일 수 있습니다.
+          </p>
+          <span class="program-tag">가성비 · 친구/가족과 함께</span>
+        </div>
+
+        <div class="program-card">
+          <h3>소규모 그룹 레슨</h3>
+          <p>
+            최대 4인 이하로 진행되는 그룹 수업입니다. 기본 동작을 익힌 후, 주 2~3회 꾸준한 운동 습관을
+            만들기에 좋습니다.
+          </p>
+          <span class="program-tag">운동 루틴 만들기</span>
+        </div>
+
+        <div class="program-card">
+          <h3>산전·산후 케어 프로그램</h3>
+          <p>
+            임신 전·후 체형 변화와 골반, 코어 근육 케어를 위한 맞춤 수업입니다. 산부인과 상담 내용을
+            함께 고려하여 진행합니다.
+          </p>
+          <span class="program-tag">전문 상담 후 등록 권장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 왜 여기인가 -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title">왜 밸런스 필라테스일까요?</h2>
+      <p class="section-subtitle">
+        수강 후기가 증명하는, 몸이 편해지는 공간. 작은 디테일의 차이를 느껴보세요.
+      </p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>01. 한 번에 많은 인원은 받지 않습니다</h3>
+          <p>
+            수업당 참여 인원을 제한해, 회원 한 분 한 분의 움직임을 끝까지 확인합니다.
+            자세를 놓치지 않기 위해, 스튜디오 규모보다 <strong>밀도 높은 수업</strong>을 추구합니다.
+          </p>
+        </div>
+        <div class="why-card">
+          <h3>02. 통증 히스토리를 함께 살펴봅니다</h3>
+          <p>
+            일시적인 다이어트가 아닌, <strong>오래 움직일 수 있는 몸</strong>을 만드는 것이 목표입니다.
+            평소 통증 부위와 생활 패턴을 함께 기록하고, 수업에 반영합니다.
+          </p>
+        </div>
+        <div class="why-card">
+          <h3>03. 하나의 동작도 이유를 설명해 드립니다</h3>
+          <p>
+            “이 동작을 왜 하는지” 이해하고 움직일 수 있도록, 동작의 목적과 사용되는 근육을 설명드립니다.
+            스스로 몸을 관리하는 능력을 키워가는 수업을 지향합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 이용/가격 안내 -->
+  <section id="pricing" style="background:#f9fafb;">
+    <div class="container pricing-grid">
+      <div>
+        <h2 class="section-title">수업 및 이용 안내</h2>
+        <p class="section-subtitle">
+          정확한 가격은 방문 상담 시 안내드리며, 기간제/횟수권 등 다양한 옵션이 준비되어 있습니다.
+        </p>
+
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>횟수</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1:1 개인 레슨</td>
+              <td>10 / 20회권</td>
+              <td>체형/통증 케어에 추천</td>
+            </tr>
+            <tr>
+              <td>2:1 듀엣 레슨</td>
+              <td>10 / 20회권</td>
+              <td>지인과 함께 등록 시 할인</td>
+            </tr>
+            <tr>
+              <td>소규모 그룹 레슨</td>
+              <td>정기 월 이용권</td>
+              <td>주 2회 / 주 3회 선택</td>
+            </tr>
+            <tr>
+              <td>산전·산후 프로그램</td>
+              <td>개별 상담 후 안내</td>
+              <td>산모 상태에 따라 맞춤 설계</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="pricing-note">
+          · 수업 시간은 1회 기준 약 50분입니다.<br />
+          · 이용권별 유효 기간과 가격은 카카오톡 또는 방문 상담 시 자세히 안내드립니다.<br />
+          · 모든 수업은 <strong>예약제</strong>로 운영되며, 수업 취소는 규정에 따라 사전 통보가 필요합니다.
+        </p>
+      </div>
+
+      <aside class="pricing-box">
+        <strong>운영 시간</strong><br />
+        평일 10:00 - 21:30<br />
+        토요일 10:00 - 16:00 (공휴일 휴무)<br /><br />
+
+        <strong>준비물</strong><br />
+        운동 가능한 편한 복장, 개인 양말<br />
+        (그립 양말은 스튜디오 내 구매 가능)<br /><br />
+
+        <strong>유의 사항</strong><br />
+        · 현재 통증이 심하거나, 수술 이력이 있으신 경우 꼭 미리 말씀해 주세요.<br />
+        · 산전·산후 수업은 담당 의사와 상담 후 참여를 권장드립니다.
+      </aside>
+    </div>
+  </section>
+
+  <!-- 강사진 -->
+  <section id="trainer">
+    <div class="container">
+      <h2 class="section-title">강사진 소개</h2>
+      <p class="section-subtitle">
+        각자 다른 전문 분야를 가진 강사들이, 한 방향의 목표를 바라보고 함께합니다.
+      </p>
+
+      <div class="trainer-grid">
+        <div class="trainer-card">
+          <div class="trainer-avatar"></div>
+          <div class="trainer-name">김지은 원장</div>
+          <div class="trainer-title">대표 / PMA 국제 필라테스 지도자</div>
+          <ul>
+            <li>전문 기구 필라테스 자격 보유</li>
+            <li>척추·골반 라인 교정 전문</li>
+            <li>전직 물리치료사 경력</li>
+          </ul>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-avatar"></div>
+          <div class="trainer-name">박서현 강사</div>
+          <div class="trainer-title">산전·산후 케어 전문</div>
+          <ul>
+            <li>산부인과 연계 프로그램 운영</li>
+            <li>임산부 필라테스 다년간 지도</li>
+            <li>골반·코어 안정화 프로그램 설계</li>
+          </ul>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-avatar"></div>
+          <div class="trainer-name">이도윤 강사</div>
+          <div class="trainer-title">재활·남성 회원 전문</div>
+          <ul>
+            <li>어깨·무릎 수술 후 재활 운동 지도</li>
+            <li>장시간 앉은 직장인 체형 교정</li>
+            <li>기초 체력 향상 프로그램 운영</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 위치 -->
+  <section id="location" style="background:#f9fafb;">
+    <div class="container location-grid">
+      <div>
+        <h2 class="section-title">오시는 길</h2>
+        <p class="section-subtitle">
+          OO역에서 도보 3분, 퇴근 후 들르기 좋은 위치에 있습니다.
+        </p>
+
+        <div class="map-placeholder">
+          여기에 카카오맵 / 네이버 지도를 삽입하거나,<br />
+          스튜디오 외부 사진을 넣을 수도 있습니다.
+        </div>
+      </div>
+
+      <div class="location-text">
+        <dl>
+          <dt>주소</dt>
+          <dd>서울시 OO구 OO로 123, 3층 밸런스 필라테스 스튜디오</dd>
+
+          <dt>지하철</dt>
+          <dd>2호선 OO역 3번 출구 도보 3분</dd>
+
+          <dt>버스</dt>
+          <dd>OO시장 정류장 하차 후 도보 2분</dd>
+
+          <dt>주차</dt>
+          <dd>빌딩 내 유료 주차 (1시간 무료 주차권 제공 · 사전 문의)</dd>
+        </dl>
+
+        <p class="location-highlight">
+          네이버 지도, 카카오맵에서 <strong>“밸런스 필라테스 OO점”</strong>을 검색하시면 더 쉽게 찾아오실 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <h2 class="section-title">문의 및 상담</h2>
+        <p class="section-subtitle">
+          수업 문의, 첫 방문 체험 예약, 스케줄은 아래 채널로 편하게 남겨주세요.
+        </p>
+
+        <div class="contact-row">
+          <a href="tel:010-0000-0000">
+            📞 <strong>전화</strong> 010-0000-0000
+          </a>
+          <a href="https://pf.kakao.com/_xxxxxxxx" target="_blank">
+            💬 <strong>카카오톡 채널</strong> @밸런스필라테스
+          </a>
+          <a href="mailto:balance-pilates@example.com">
+            📧 <strong>이메일</strong> balance-pilates@example.com
+          </a>
+        </div>
+
+        <form class="contact-form">
+          <div>
+            <label for="name">이름</label>
+            <input type="text" id="name" placeholder="이름을 입력해 주세요." />
+          </div>
+          <div>
+            <label for="phone">연락처</label>
+            <input type="text" id="phone" placeholder="예: 010-0000-0000" />
+          </div>
+          <div>
+            <label for="message">문의 내용</label>
+            <textarea id="message" placeholder="원하시는 요일/시간, 수업 형태 등을 간단히 적어 주세요."></textarea>
+          </div>
+          <button type="button" class="btn-primary">문의 내용 보내기 (폼 기능 연결 필요)</button>
+          <p class="contact-note">
+            ※ 현재 페이지는 예시 템플릿입니다. 실제 문의 전송을 위해서는 메일/DB 등과 연동이 필요합니다.
+          </p>
+        </form>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem; margin-bottom:8px;">등록 전 자주 묻는 질문</h3>
+        <p style="font-size:0.9rem; color:#4b5563;">
+          <strong>Q. 운동을 거의 안 해봤는데, 개인 레슨이 꼭 필요할까요?</strong><br />
+          A. 처음이시라면, 최소 1~2회 정도는 개인 레슨으로 기본 움직임과 호흡을 익히시는 것을 추천드립니다.
+          이후에는 듀엣/그룹으로 전환도 가능합니다.<br /><br />
+
+          <strong>Q. 허리 디스크/협착증 이력이 있는데, 수업 참여가 가능할까요?</strong><br />
+          A. 통증의 정도와 최근 진단 내용을 먼저 확인해야 합니다. 수업 등록 전, 꼭 담당 의사와 상의 후 안내해 주세요.<br /><br />
+
+          <strong>Q. 수업 취소는 언제까지 가능한가요?</strong><br />
+          A. 원활한 수업 운영을 위해 전날까지 취소/변경 요청을 부탁드립니다. 당일 취소는 횟수 차감 규정이 적용됩니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2025 밸런스 필라테스 스튜디오. All rights reserved.</div>
+      <div>
+        사업자등록번호 000-00-00000 · 대표 김지은 · 전화 010-0000-0000<br />
+        주소 서울시 OO구 OO로 123, 3층
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 모바일 내비 토글
+    const navToggle = document.getElementById("navToggle");
+    const navMobile = document.getElementById("navMobile");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navMobile.style.display === "flex";
+      navMobile.style.display = isOpen ? "none" : "flex";
+    });
+
+    // 모바일 메뉴 클릭 시 닫기
+    navMobile.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMobile.style.display = "none";
+      });
+    });
+  </script>
+</body>
+</html>
